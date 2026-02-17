@@ -1,20 +1,18 @@
-package config;
+package util;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
+import javax.servlet.*;
+import javax.servlet.annotation.WebFilter;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
 
-public class Conexion {
-    private static final String URL = "jdbc:mysql://localhost:3000/sistema_renta_vehiculos";
-    private static final String USER = "root";
-    private static final String PASS = "1234";
-
-    public static Connection obtenerConexion() {
-        try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-            return DriverManager.getConnection(URL, USER, PASS);
-        } catch (Exception e) {
-            System.out.println("Error de conexión: " + e.getMessage());
-            return null;
-        }
+@WebFilter("/*")
+public class CorsFilter implements Filter {
+    public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain) throws IOException, ServletException {
+        HttpServletResponse response = (HttpServletResponse) res;
+        response.setHeader("Access-Control-Allow-Origin", "*");
+        response.setHeader("Access-Control-Allow-Methods", "POST, GET, OPTIONS, DELETE, PUT");
+        response.setHeader("Access-Control-Max-Age", "3600");
+        response.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+        chain.doFilter(req, res);
     }
 }
